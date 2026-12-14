@@ -1,0 +1,32 @@
+<!DOCTYPE html><html lang="th"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>ผลงาน | Student Portfolio</title><script src="https://cdn.tailwindcss.com"></script><script src="site.js"></script></head><body><div id="nav"></div>
+<main class="max-w-6xl mx-auto px-4 py-12">
+<h1 class="text-3xl font-bold text-navy-800 mb-6">ผลงานและโครงงาน</h1>
+<div id="filters" class="flex gap-2 flex-wrap mb-8"></div>
+<div id="grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div></main>
+<div id="modal" class="hidden fixed inset-0 z-50 bg-black/70 items-center justify-center p-4"><div class="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-auto relative">
+<button id="mclose" class="absolute top-2 right-4 text-3xl text-white drop-shadow">&times;</button>
+<img id="mimg" class="aspect-video w-full object-cover rounded-t-2xl" alt=""><div class="p-6"><span id="mcat" class="text-xs bg-navy-100 text-navy-700 px-2 py-1 rounded"></span><h3 id="mtitle" class="text-xl font-bold text-navy-800 mt-2 mb-2"></h3><p id="mdesc" class="leading-relaxed"></p></div></div></div>
+<div id="footer"></div><script>
+/* เปลี่ยนรูปผลงานได้ที่ค่า img ของแต่ละรายการ (ทั้งการ์ดและ Modal ใช้รูปเดียวกัน) — คอมเมนต์ note บอกชื่อไฟล์ที่ควรใช้ */
+const P=[
+{t:"เครื่องกรองน้ำจากวัสดุธรรมชาติ",c:"วิชาการ",d:"โครงงานวิทยาศาสตร์ ใช้ถ่านกัมมันต์และทรายกรองน้ำ ได้รับรางวัลระดับภูมิภาค",img:"https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=900&q=80",note:"ภาพปกโครงงานที่ 1: images/project-1.jpg"},
+{t:"แอปจัดการเวลาอ่านหนังสือ",c:"วิชาการ",d:"พัฒนาด้วย Python/JavaScript ช่วยวางตารางอ่านหนังสือและแจ้งเตือน มีผู้ใช้ทดลอง 50 คน",img:"https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=900&q=80",note:"ภาพปกโครงงานที่ 2: images/project-2.jpg"},
+{t:"โปสเตอร์รณรงค์ลดขยะพลาสติก",c:"กิจกรรม/สร้างสรรค์",d:"ออกแบบโปสเตอร์และสื่อรณรงค์ในโรงเรียน ลดการใช้ถุงพลาสติกได้ 30%",img:"https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=900&q=80",note:"ภาพปกโครงงานที่ 3: images/project-3.jpg"},
+{t:"วิเคราะห์ข้อมูล PM2.5 ในชุมชน",c:"วิชาการ",d:"เก็บและวิเคราะห์ข้อมูลฝุ่นรายสัปดาห์ นำเสนอด้วยกราฟและข้อเสนอแนะ",img:"https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=900&q=80",note:"ภาพปกโครงงานที่ 4: images/project-4.jpg"},
+{t:"ค่ายอาสาพัฒนาห้องสมุดชุมชน",c:"กิจกรรม/สร้างสรรค์",d:"หัวหน้าทีมจิตอาสา 20 คน ซ่อมแซมและจัดหมวดหมู่หนังสือให้ห้องสมุดชุมชน",img:"https://images.unsplash.com/photo-1559027615-cd4628902d4a?auto=format&fit=crop&w=900&q=80",note:"ภาพปกโครงงานที่ 5: images/project-5.jpg"},
+{t:"หุ่นยนต์เก็บขยะอัตโนมัติ",c:"วิชาการ",d:"ออกแบบหุ่นยนต์ต้นแบบด้วย Arduino ตรวจจับและเก็บขยะบนพื้น",img:"https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=900&q=80",note:"ภาพปกโครงงานที่ 6: images/project-6.jpg"}
+];
+const cats=['ทั้งหมด','วิชาการ','กิจกรรม/สร้างสรรค์'];let cur='ทั้งหมด';
+function render(){
+ document.getElementById('filters').innerHTML=cats.map(c=>`<button data-c="${c}" class="px-4 py-2 rounded-full text-sm ${c===cur?'bg-navy-800 text-white':'bg-navy-50 text-navy-700 hover:bg-navy-100'}">${c}</button>`).join('');
+ document.getElementById('grid').innerHTML=P.map((p,i)=>({p,i})).filter(o=>cur==='ทั้งหมด'||o.p.c===cur).map(({p,i})=>`<article class="rounded-xl overflow-hidden shadow border border-navy-100 flex flex-col">
+ <img src="${p.img}" alt="${p.t}" class="aspect-video w-full object-cover"><div class="p-4 flex flex-col flex-1"><span class="text-xs text-navy-600 mb-1">${p.c}</span><h3 class="font-semibold text-navy-800 mb-3">${p.t}</h3><button data-i="${i}" class="mt-auto bg-navy-800 text-white text-sm py-2 rounded-lg hover:bg-navy-700">ดูรายละเอียด</button></div></article>`).join('');
+}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.c){cur=b.dataset.c;render()}
+ if(b.dataset.i){const p=P[b.dataset.i];mimg.src=p.img;mimg.alt=p.t;mcat.textContent=p.c;mtitle.textContent=p.t;mdesc.textContent=p.d;modal.classList.remove('hidden');modal.classList.add('flex')}});
+function closeM(){modal.classList.add('hidden');modal.classList.remove('flex')}
+document.getElementById('mclose').onclick=closeM;modal.onclick=e=>{if(e.target===modal)closeM()};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeM()});
+render();
+</script></body></html>

@@ -1,0 +1,16 @@
+<!DOCTYPE html><html lang="th"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>ติดต่อ | Student Portfolio</title><script src="https://cdn.tailwindcss.com"></script><script src="site.js"></script></head><body><div id="nav"></div>
+<main class="max-w-6xl mx-auto px-4 py-12">
+<h1 class="text-3xl font-bold text-navy-800 mb-8">ติดต่อ</h1>
+<div class="grid md:grid-cols-2 gap-10">
+<div class="space-y-4">
+<p>📧 <b>อีเมล:</b> nattida.example@email.com</p><p>📞 <b>โทร:</b> 081-234-5678</p><p>💬 <b>Line:</b> @nattida.fah</p><p>📷 <b>Instagram:</b> @nattida.fah</p>
+<div class="pt-2"><p class="text-sm text-slate-500 mb-2">สแกนเพื่อเพิ่มเพื่อนใน Line</p>
+<!-- เปลี่ยนเป็นรูป QR Code ของคุณ: images/qrcode.png -->
+<img src="https://images.unsplash.com/photo-1595079676339-1534801ad6cf?auto=format&fit=crop&w=900&q=80" alt="QR Code" class="aspect-square w-48 object-cover rounded-xl border-4 border-navy-100"></div></div>
+<form id="cf" class="space-y-4 bg-navy-50 p-6 rounded-2xl">
+<div><label class="block text-sm mb-1">ชื่อ</label><input required class="w-full rounded-lg border border-navy-100 px-3 py-2"></div>
+<div><label class="block text-sm mb-1">อีเมล</label><input type="email" required class="w-full rounded-lg border border-navy-100 px-3 py-2"></div>
+<div><label class="block text-sm mb-1">ข้อความ</label><textarea rows="5" required class="w-full rounded-lg border border-navy-100 px-3 py-2"></textarea></div>
+<button class="w-full bg-navy-800 text-white py-3 rounded-lg hover:bg-navy-700">ส่งข้อความ</button><p id="ok" class="hidden text-green-700 text-sm">ส่งข้อความเรียบร้อยแล้ว (ตัวอย่างการทำงานของฟอร์ม)</p></form></div>
+</main>
+<div id="footer"></div><script>cf.onsubmit=e=>{e.preventDefault();ok.classList.remove("hidden");cf.reset()}</script></body></html>
